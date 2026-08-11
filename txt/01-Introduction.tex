@@ -1,0 +1,342 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+\label{chap:introduction}
+
+Web application penetration testing requires considerable time, technical expertise, and repeated manual interaction with the target. Testers must understand the application, inspect requests and responses, select suitable techniques, and verify potential findings. To achieve consistent coverage within a limited assessment period, testing commonly follows established methodologies and predefined procedures~\cite{altulaihan_survey_2023}. While this provides structure, it can leave less time for application-specific exploration, alternative attack paths, and follow-up actions based on unexpected observations.
+
+Conventional automated tools reduce part of this workload by executing predefined checks across many endpoints. They are effective at identifying known vulnerability patterns, but their behaviour is largely determined in advance. Bau et al.~\cite{bau_state_2010} showed that automated black-box web vulnerability scanners can provide useful coverage while still missing relevant vulnerability instances. They provide limited support for adapting the assessment to the current application state, combining observations from different tools, or selecting new actions when the initial results are inconclusive. This creates a gap between broad automated coverage and the contextual reasoning required during a penetration test.
+
+\glspl{llm} offer the potential to address parts of this gap. They can be used to interpret technical results, maintain information across testing stages, and select subsequent actions based on previous observations. Recent studies have demonstrated the potential of \gls{llm}-based agents to perform multi-stage penetration-testing tasks and dynamically interact with a target environment \cite{wu_autopt_2024,david_multi-agent_2025}. An \gls{llm}-based system can therefore extend existing automation by exploring application-specific paths and coordinating tools where conventional approaches remain rigid.
+
+This thesis investigates an agentic approach to web application penetration testing. Recent approaches have explored specialised agents, stateful task coordination, and structured integration of external security tools in automated penetration-testing workflows \cite{kong_vulnbot_2025,zhai_pentestmcp_2025,gan_sharkapt_2026}. A multi-agent workflow separates discovery, analysis, planning, execution, and validation tasks. LangGraph maintains the assessment state and coordinates the agents, while the \gls{mcp} provides structured access to external security tools. The approach combines \gls{llm}-based reasoning with established penetration-testing tools to support an automated and adaptive assessment process.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Aim of the Thesis}
+\label{sec:aim-of-thesis}
+
+The aim of this thesis is to design, implement, and evaluate an agentic framework for automated web application penetration testing with \gls{mcp}-based tool integration.
+
+The framework is intended to automate central stages of a web penetration test, including application discovery, test planning, tool selection, execution, result interpretation (---IF TIME ALLOWS---: , and reporting). It should be able to maintain relevant assessment context across these stages and adapt subsequent actions to previously collected information.
+
+A further objective is to investigate how \gls{llm}-based agents can be combined with established penetration-testing tools through \gls{mcp}. This includes examining whether structured tool access and stateful orchestration can improve the flexibility of automated testing compared with fixed testing workflows. Similar combinations of agent-based orchestration and structured external tool integration have recently been investigated in automated penetration-testing systems \cite{zhai_pentestmcp_2025,gan_sharkapt_2026}.
+
+The thesis also aims to assess the reliability and efficiency of the proposed approach. The evaluation will therefore consider the extent to which the framework can discover and test relevant parts of a web application, avoid redundant actions, handle tool failures, and produce findings that are supported by the observed results.
+
+\gls{owasp} Juice Shop will be used as the main evaluation environment. The implementation focuses on web application penetration testing. 
+
+The thesis addresses the following research questions:
+
+% prompt techniken einführen 
+\vspace{0.3\baselineskip}
+
+\label{frame:rq1} % take this as hyperref
+\begin{mdframed}[skipabove=3pt,skipbelow=3pt]
+\textbf{RQ1- How effectively can an \gls{llm}-based web penetration testing agent identify and validate security vulnerabilities in a realistic vulnerable web application?}
+\end{mdframed} % sw req konsistent so nennen
+
+\label{frame:rq2} % take this as hyperref
+\begin{mdframed}[skipabove=3pt,skipbelow=3pt]
+\textbf{RQ2- How does the underlying \gls{llm} influence the quality of generated test strategies, tool-use decisions, and confirmed findings?}
+\end{mdframed}
+
+\label{frame:rq3} % take this as hyperref
+\begin{mdframed}[skipabove=3pt,skipbelow=3pt]
+\textbf{RQ3- What types of vulnerabilities and application behaviours remain difficult for the agent to test without human guidance?}
+\end{mdframed}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%CHECK AGAIN from here on
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The known vulnerabilities of the evaluation target will provide the reference for assessing how effectively the framework can identify and validate security issues. Multiple experimental runs with different \gls{llm} configurations will be used to examine the influence of the underlying model. The evaluation will consider confirmed findings, missed vulnerabilities, false positives, repeated actions, tool failures, execution time, and overall testing efficiency.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Structure of the Thesis}
+\label{sec:thesis-structure}
+
+The remainder of this thesis is structured as follows.
+
+%\autoref{chap:background}
+Chapter 2 introduces the technical foundations of the thesis. It covers web application penetration testing, \gls{llm}-based agents, stateful orchestration, browser-based discovery, and \gls{mcp}-based tool integration.
+
+%\autoref{chap:requirements-related-work} 
+Chapter 3 derives the system requirements and reviews existing academic, open-source, and commercial approaches. It concludes by identifying the research gap addressed in this thesis.
+
+%\autoref{chap:methodology} 
+Chapter 4 presents the research methodology and the development of the proposed framework. It describes the system architecture, the multi-agent workflow, the shared assessment state, and the integration of external security tools.
+
+%\autoref{chap:evaluation} 
+Chapter 5 explains the experimental setup, comparison configurations, and evaluation metrics. It presents the results and discusses the limitations and threats to validity.
+
+Finally, 
+%\autoref{chap:conclusion}
+Chapter 6 summarises the findings, answers the research questions, and outlines directions for future work.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Preliminary Thesis Structure}
+\label{sec:preliminary-thesis-structure}
+\begin{enumerate}
+    \item \textbf{Introduction}
+    \begin{enumerate}
+        \item Aim of the Thesis
+        \item Structure of the Thesis
+    \end{enumerate}
+
+    \item \textbf{Background}
+    \begin{enumerate}
+        \item Web Application Penetration Testing
+        \item \gls{llm} Agents and \gls{mcp}-Based Tool Integration
+        \item Browser-Based Discovery and Stateful Orchestration
+    \end{enumerate}
+
+    \item \textbf{Requirements and State of the Art}
+    \begin{enumerate}
+        \item System Requirements
+        \item State of the Art
+    \end{enumerate}
+
+    \item \textbf{Methodology and System Development}
+    \begin{enumerate}
+        \item Research Methodology and System Architecture
+        \item Multi-Agent Workflow and Shared State
+        \item Tool Integration and Implementation
+    \end{enumerate}
+
+    \item \textbf{Evaluation}
+    \begin{enumerate}
+        \item Experimental Setup and Metrics
+        \item Results
+        \item Discussion and Limitations
+    \end{enumerate}
+
+    \item \textbf{Conclusion and Outlook}
+    \begin{enumerate}
+        \item Summary and Research Questions
+        \item Future Work
+    \end{enumerate}
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Preliminary System Architecture}
+\label{sec:preliminary-system-architecture}
+
+The preliminary architecture is deployed through Docker Compose and separates
+the user interface, agent orchestration, penetration-testing tools, and
+evaluation target into individual containers. This separation keeps the
+reasoning and workflow logic independent from the security-tool environment
+while providing a reproducible deployment.
+
+The frontend container provides the interface for configuring the assessment.
+It receives the target URL, optional credentials, and scope information and
+displays the current assessment progress and resulting findings. The interface
+can also present proposed actions where required by the configured execution
+policy.
+
+The agent container contains the main orchestration logic. LangGraph coordinates a multi-agent workflow consisting of discovery, analysis, planning, execution, and validation tasks. A shared assessment state stores discovered endpoints, parameters, sessions, previous actions, open tasks, tool results, and findings. 
+
+External capabilities are accessed through \gls{mcp}. The agent container acts as the \gls{mcp} host and communicates with an \gls{mcp} server running inside the Kali tool container. The Kali container provides the browser and penetration-testing environment and executes the requested tool actions. It contains Playwright and Chromium for application discovery as well as security tools for \gls{http} analysis, vulnerability scanning, and specialised testing.
+
+Results from browser interaction and tool execution are returned from the Kali container through the \gls{mcp} interface and added to the shared assessment state. The agents can then use the updated state to determine subsequent actions. This creates an iterative workflow in which discovery, testing, and analysis can be revisited as new information becomes available.
+
+\gls{owasp} Juice Shop is deployed in a separate container as the main evaluation
+target. All components are connected through an isolated Docker network. The architecture is preliminary and may be
+refined during implementation, particularly with respect to the selected
+security tools, agent responsibilities, \gls{mcp} transport, and execution policies.
+
+\begin{verbatim}
++----------------------------------------------------------------------+
+|                            Docker Compose                            |
+|                                                                      |
+|  +----------------------------------------------------------------+  |
+|  |                      Frontend Container                        |  |
+|  |                                                                |  |
+|  |  - Target URL / Credentials / Scope                            |  |
+|  |  - Chat / Assessment UI                                        |  |
+|  |  - Progress and Findings                                       |  |
+|  |  - Optional Action Approval                                    |  |
+|  +------------------------------+---------------------------------+  |
+|                                 ^                                    |
+|                                 |                                    |
+|                          HTTP / WebSocket                            |
+|                                 |                                    |
+|                                 v                                    |
+|  +------------------------------+---------------------------------+  |
+|  |                  Agent / Orchestrator Container                |  |
+|  |                                                                |  |
+|  |  LangGraph Orchestrator                                        |  |
+|  |                                                                |  |
+|  |  Multi-Agent Workflow                                          |  |
+|  |                                                                |  |
+|  |  Discovery -> Analysis -> Planning -> Execution -> Validation  |  |
+|  |      ^                                               |         |  |
+|  |      |                                               |         |  |
+|  |      +-----------------------------------------------+         |  |
+|  |                                                                |  |
+|  |  +----------------------------------------------------------+  |  |
+|  |  | Shared Assessment State                                  |  |  |
+|  |  |                                                          |  |  |
+|  |  | Endpoints / Parameters                                   |  |  |
+|  |  | Sessions / Identities                                    |  |  |
+|  |  | Previous Actions / Open Tasks                            |  |  |
+|  |  | Tool Results / Findings                                  |  |  |
+|  |  +----------------------------------------------------------+  |  |
+|  |                                                                |  |
+|  |  Scope / Execution Policy                                      |  |
+|  |  LLM Interface                                                 |  |
+|  |  MCP Client / Host                                             |  |
+|  +------------------------------+---------------------------------+  |
+|                                 ^                                    |
+|                                 |                                    |
+|                      MCP over Streamable HTTP                        |
+|                                 |                                    |
+|                                 v                                    |
+|  +------------------------------+---------------------------------+  |
+|  |                     Kali Tool Container                        |  |
+|  |                                                                |  |
+|  |  MCP Server(s)                                                 |  |
+|  |                                                                |  |
+|  |  +---------------------+   +-------------------------------+   |  |
+|  |  | Browser Discovery   |   | Security Testing Tools        |   |  |
+|  |  |                     |   |                               |   |  |
+|  |  | Playwright          |   | HTTP tools                    |   |  |
+|  |  | Chromium            |   | Vulnerability scanners        |   |  |
+|  |  | Navigation          |   | Specialised testing tools     |   |  |
+|  |  | Interaction         |   | Validators                    |   |  |
+|  |  +---------------------+   +-------------------------------+   |  |
+|  |                                                                |  |
+|  +------------------------------+---------------------------------+  |
+|                                 ^                                    |
+|                                 |                                    |
+|                       HTTP / Browser Traffic                         |
+|                                 |                                    |
+|                                 v                                    |
+|  +------------------------------+---------------------------------+  |
+|  |                     Juice Shop Container                       |  |
+|  |                                                                |  |
+|  |                      Evaluation Target                         |  |
+|  +----------------------------------------------------------------+  |
+|                                                                      |
++----------------------------------------------------------------------+
+\end{verbatim}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Project Plan and Milestones}
+\label{sec:project-plan}
+
+The work is divided into five main phases. The first phase focuses on the
+literature review, the final definition of the research scope, and the selection
+of suitable evaluation criteria. In parallel, the preliminary system
+architecture, container structure, and interfaces between the main components
+will be defined. The main milestone of this phase is a fixed system architecture
+and evaluation design.
+
+The second phase focuses on attack-surface discovery and the technical foundation
+of the assessment environment. The Docker-based environment and basic tool
+interfaces will be established. Playwright-based browser interaction, \gls{http} traffic collection, and the representation of endpoints, parameters, sessions,
+and other assessment information will then be implemented. The collected
+information will be stored in the shared assessment state. The main milestone is
+a reliable discovery process that can provide structured input for subsequent
+agent-based testing.
+
+The third phase covers the main agentic workflow. This includes the integration
+of the \gls{llm}, agent coordination with LangGraph, and the connection of
+penetration-testing tools through \gls{mcp}. The discovery, analysis, planning,
+execution, and validation components will operate on the shared assessment
+state. Scope and execution policies will also be integrated into the
+tool-execution process. The main milestone is an end-to-end workflow in which
+the system can discover relevant parts of the target application, select a
+test, execute the corresponding tool, process its result, and use the updated
+state for subsequent actions.
+
+The fourth phase focuses on stabilisation and preparation of the evaluation. The
+frontend will be completed to provide assessment configuration, progress
+information, findings, and optional action approval. The complete system will be
+tested repeatedly to identify integration errors and establish a stable
+configuration for the experiments. Depending on the implementation progress, reporting functionality may also be added.
+
+The final phase consists of the experimental evaluation and analysis of the
+results. The framework will be tested against \gls{owasp} Juice Shop using the defined
+experimental setup and different \gls{llm} configurations. The collected results will
+be analysed with respect to the research questions. The remaining time will be
+used for the discussion of the findings, limitations, and completion of the
+thesis.
+
+The preliminary schedule and corresponding milestones are summarised in \autoref{tab:project-plan}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Preliminary project plan and milestones}
+    \label{tab:project-plan}
+    \begin{tabular}{p{0.21\linewidth} p{0.44\linewidth} p{0.26\linewidth}}
+        \hline
+        \textbf{Phase and Period} & \textbf{Main Tasks} & \textbf{Milestone} \\
+        \hline
+
+        1 -- Aug.\ 2026
+        & Literature review, scope, architecture, container design, and evaluation concept
+        & Architecture and evaluation design defined \\
+
+        2 -- Sep.--Oct.\ 2026
+        & Docker environment, Playwright discovery, \gls{http} traffic collection, basic tool interfaces, and assessment-state representation
+        & Attack surface can be collected and represented reliably \\
+
+        3 -- Oct.--Nov.\ 2026
+        & LangGraph workflow, \gls{llm} integration, \gls{mcp} tool integration, and execution policies
+        & End-to-end agentic security test completed \\
+
+        4 -- Dec.\ 2026
+        & Frontend, system stabilisation, repeated testing, and optional reporting functionality
+        & Evaluation-ready system \\
+
+        5 -- Jan.\ 2027
+        & Experimental evaluation, model comparison, analysis, discussion, and thesis completion
+        & Evaluation and thesis completed \\
+
+        \hline
+    \end{tabular}
+\end{table}
+
+The phases are partly dependent on each other. Agent-based test planning requires
+a sufficiently reliable representation of the discovered attack surface, while
+the final evaluation requires stable tool interfaces and a reproducible system
+configuration. For this reason, the core discovery, state-management, and
+execution workflow will be prioritised before additional functionality is
+implemented.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Uncertainties and Risks}
+\label{sec:uncertainties-and-risks}
+
+Several uncertainties may affect the implementation and evaluation of the proposed framework. One concern is the use of \gls{owasp} Juice Shop as the main evaluation target. Juice Shop has already been used as an evaluation environment for \gls{llm}-based penetration-testing research \cite{gan_sharkapt_2026}. Since the application and its vulnerabilities are publicly available, there is a risk that evaluated models may have prior knowledge of parts of the target. To reduce the influence of such knowledge, the model will not be provided with challenge names or solution information.
+
+A second risk is the scope of vulnerability coverage. Integrating and reliably controlling different penetration-testing tools may require more effort than expected. It may therefore not be feasible to support all relevant vulnerability classes within the available time. The implementation will prioritise a smaller set of representative vulnerability classes and a complete end-to-end testing process. Additional classes will only be added once the core workflow is stable.
+
+Tool integration represents another technical uncertainty. Existing evaluations of \gls{llm}-based penetration-testing agents identify tool availability and integration as factors that can directly affect task success \cite{deng_what_2026}. \gls{mcp} interfaces, browser automation, or individual security tools may therefore expose limitations that affect the planned architecture. The framework will use modular tool interfaces so that individual components can be replaced or adapted without changing the overall agent workflow.
+
+\gls{llm} behaviour also introduces uncertainty because identical inputs may lead to different outputs between runs, even under configurations intended to reduce sampling variability \cite{atil_non-determinism_2025}. To improve reproducibility, experimental configurations will be fixed as far as possible.
+%including the model version, prompts, sampling parameters, random seed, tool versions, and system parameters. Relevant experiments will still be repeated to account for remaining variation between runs.
+
+Another risk concerns the amount of context generated during a penetration test. \gls{http} traffic and tool output can grow quickly and increase the amount of information that must be processed by the agents. Context management has been identified as a relevant limitation in \gls{llm}-based penetration testing, particularly when agents maintain long execution histories or continue exploring low-value branches \cite{deng_what_2026}. The assessment state will therefore store structured information and provide agents only with the data relevant to the current task rather than repeatedly passing complete raw histories.
+
+A further uncertainty concerns the cost of \gls{llm} usage. The evaluation requires multiple runs and may involve substantial prompt context, repeated reasoning steps, and tool interactions. Depending on the selected model and the number of experiments, this can lead to considerable execution costs and may therefore limit the scope of the evaluation.
+
+Finally, the available tools may perform state-changing or otherwise sensitive actions. Tool access will therefore be limited by predefined interfaces, scope restrictions, and execution policies. The architecture will allow the execution policy to be adjusted depending on the type and risk of an action without changing the overall agent workflow.
+
+\end{document}

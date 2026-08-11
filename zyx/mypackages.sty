@@ -71,6 +71,17 @@ headsep=2em,footskip=3em]{geometry}
 
 % Set invisible, but clickable links into the pdf
 \usepackage[pdfusetitle,bookmarksnumbered,hidelinks,bookmarksopen,pdfkeywords={\gitkeywords}]{hyperref}
+
+% Configure English names used by \autoref
+\addto\extrasenglish{%
+  \renewcommand{\chapterautorefname}{Chapter}%
+  \renewcommand{\sectionautorefname}{Section}%
+  \renewcommand{\subsectionautorefname}{Section}%
+  \renewcommand{\subsubsectionautorefname}{Section}%
+  \renewcommand{\tableautorefname}{Table}%
+  \renewcommand{\figureautorefname}{Figure}%
+}
+
 % Better references
 \ifthenelse{\equal{\mylanguage}{de}}{%
 \usepackage[capitalise,noabbrev,ngerman]{cleveref}
@@ -81,6 +92,14 @@ headsep=2em,footskip=3em]{geometry}
 \usepackage{setspace}
 % Pretty priting for source code
 \usepackage{listings}
+
+% for frame of text
+\usepackage{mdframed} 
+
+
+% Name used by \autoref for code listings
+\providecommand{\lstlistingautorefname}{Listing}
+
 \lstset{
 numbers=left, numberstyle=\tiny, numberfirstline=true,
 % Uncomment, if only each fifth number should be printed

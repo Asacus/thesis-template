@@ -14,8 +14,8 @@
  \vfill
  \includegraphics[scale=1.5]{img/HM_Logo_rot_RGB}
  \vfill
- {\Large \myThesisType}\\[0.8em]
- {\ifthenelse{\equal{\mylanguage}{de}}{\Large zur Erlangung des Grades}{\Large for obtaining the academic degree of}}\\[0.8em]
+% {\Large \myThesisType}\\[0.8em]
+% {\ifthenelse{\equal{\mylanguage}{de}}{\Large zur Erlangung des Grades}{\Large for obtaining the academic degree of}}\\[0.8em]
  {\Large \myDegree}\\[0.8em]
  {\ifthenelse{\equal{\mylanguage}{de}}{\Large im Studiengang \myCourse}{\Large in course of studies \myCourse}}
  \vfill
@@ -24,7 +24,7 @@
  \end{spacing}
 
  \ifthenelse{\equal{\mylanguage}{en}}{ \begin{spacing}{1.1}
- 		\Huge \bfseries \myTitleNative
+% 		\Huge \bfseries \myTitleNative
  \end{spacing}
   }{\vfill}
 
@@ -67,18 +67,23 @@ benutzt sowie wörtliche und sinngemäße Zitate als solche gekennzeichnet habe.
   \end{otherlanguage}
  }{%
   I confirm that this \MakeLowercase{\myThesisTypeShort} is my own work and I have documented all sources and material used.\\[7em]
-  \myCity, \myHandIn \hfill \myAuthor
+  \myCity, \myHandIn \hfill 
+  \begin{flushright} 
+  \includegraphics[width=3.7cm]{img/Signature_Linus_Rode.png} \\
+  $\overline{~~~~~~\mbox{(Rode, Linus)}~~~~~~}$
+  \end{flushright}
  }
 }
 \vspace{3em}
 %% End of the declaration Page
 \cleardoublepage
 
-\IfFileExists{../txt/0-acknowledgments.tex}{
- \currentpdfbookmark{\myAcknowTitle}{acknowledgments}
- \subfile{../txt/0-acknowledgments.tex}
- \cleardoublepage
-}{}
+%%% Add Acknowledgments
+%\IfFileExists{../txt/0-acknowledgments.tex}{
+% \currentpdfbookmark{\myAcknowTitle}{acknowledgments}
+% \subfile{../txt/0-acknowledgments.tex}
+% \cleardoublepage
+%}{}
 }
 
 %% Adding author name and thesis title in the header of the first page in wip mode

@@ -14,8 +14,11 @@
 %% If all the front pages are annoying you, try the following
 % \documentclass[twoside,wip]{./zyx/mythesis}
 
+%REMOVE JUST FOR TESTING
+\nocite{*}
+
 % Add the library file for the literature references
-\addbibresource{./literature.bib}
+\addbibresource{./references.bib}
 
 % Load acronyms file
 \input{./acronyms.tex}
@@ -25,12 +28,27 @@
 \subfile{./zyx/preface.tex}
 
 % Put your chapters here
-\subfile{./txt/1-manual.tex}
+% \subfile{./txt/0-manual.tex}
+
+\subfile{./txt/01-Introduction}
+
+%%%%%%%%%%%%\subfile{./txt/02-Background}
+
+%%%%%%%%%%%%\subfile{./txt/03-State_Of_The_Art}
+
+%%%%%%%%%%%%\subfile{./txt/04-Methodology}
+
+%%%%%%%%%%%%\subfile{./txt/05-Evaluation}
+
+%%%%%%%%%%%%\subfile{./txt/06-Conclusion}
+
+
+% \subfile{txt/0-empty.tex}
 %% Add more chapters like this
 % \subfile{./txt/2-my-chapter.tex}
 
 %% If you want to write in markdown, include it like this
-\putMD{./txt/42-example.md}
+% \putMD{./txt/42-example.md}
 
 % Bibliography, list of tables, list of figures, etc.
 \subfile{./zyx/epilogue.tex}
@@ -38,6 +56,6 @@
 % Add and appendix to the document
 \cleardoublepage
 \appendix
-\subfile{./txt/99-lipsum.tex}
+%\subfile{./txt/99-lipsum.tex}
 
 \end{document}
