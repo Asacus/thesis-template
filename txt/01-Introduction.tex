@@ -15,9 +15,11 @@ Web application penetration testing requires considerable time, technical expert
 
 Conventional automated tools reduce part of this workload by executing predefined checks across many endpoints. They are effective at identifying known vulnerability patterns, but their behaviour is largely determined in advance. Bau et al.~\cite{bau_state_2010} showed that automated black-box web vulnerability scanners can provide useful coverage while still missing relevant vulnerability instances. They provide limited support for adapting the assessment to the current application state, combining observations from different tools, or selecting new actions when the initial results are inconclusive. This creates a gap between broad automated coverage and the contextual reasoning required during a penetration test.
 
-\glspl{llm} offer the potential to address parts of this gap. They can be used to interpret technical results, maintain information across testing stages, and select subsequent actions based on previous observations. Recent studies have demonstrated the potential of \gls{llm}-based agents to perform multi-stage penetration-testing tasks and dynamically interact with a target environment~\cite{wu_autopt_2024,david_multi-agent_2025}. An \gls{llm}-based system can therefore extend existing automation by exploring application-specific paths and coordinating tools where conventional approaches remain rigid.
+\glspl{llm} offer the potential to address parts of this gap. They can be used to interpret technical results, maintain information across testing stages, and select subsequent actions based on previous observations. Recent studies have demonstrated the potential of \gls{llm}-based agents to perform multi-stage penetration-testing tasks and dynamically interact with a target environment~\cite{wu_autopt_2024,david_multi-agent_2025,kong_vulnbot_2025}. An \gls{llm}-based system can therefore extend existing automation by exploring application-specific paths and coordinating external security tools, as investigated by recent MCP-based penetration-testing frameworks~\cite{zhai_pentestmcp_2025,gan_sharkapt_2026}.
 
-This thesis investigates an agentic approach to web application penetration testing. Recent approaches have explored specialised agents, stateful task coordination, and structured integration of external security tools in automated penetration-testing workflows~\cite{kong_vulnbot_2025,zhai_pentestmcp_2025,gan_sharkapt_2026}. A multi-agent workflow separates discovery, analysis, planning, execution, and validation tasks. LangGraph maintains the assessment state and coordinates the agents, while the \gls{mcp} provides structured access to external security tools. The approach combines \gls{llm}-based reasoning with established penetration-testing tools to support an automated and adaptive assessment process.
+The practical relevance of such systems is also reflected in recent cybersecurity incidents. In November 2025, Anthropic reported disrupting a cyber-espionage campaign in which attackers used an \gls{llm}-based system to automate substantial parts of the intrusion process~\cite{noauthor_disrupting_2025}. According to the report, the system coordinated multiple tasks and external tools during the operation, while also producing incorrect or overstated results in some cases. This illustrates both the increasing capabilities of agentic systems in offensive security and the importance of reliable validation when such systems operate autonomously.
+
+Against this background, this thesis investigates how agentic methods can be applied to web application penetration testing by combining \gls{llm}-based reasoning, stateful orchestration, and structured access to external security tools.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -33,7 +35,7 @@ The aim of this thesis is to design, implement, and evaluate an agentic framewor
 
 The framework is intended to automate central stages of a web penetration test, including application discovery, test planning, tool selection, execution, result interpretation (---IF TIME ALLOWS---: , and reporting). It should be able to maintain relevant assessment context across these stages and adapt subsequent actions to previously collected information.
 
-A further objective is to investigate how \gls{llm}-based agents can be combined with established penetration-testing tools through \gls{mcp}. This includes examining whether structured tool access and stateful orchestration can improve the flexibility of automated testing compared with fixed testing workflows. Similar combinations of agent-based orchestration and structured external tool integration have recently been investigated in automated penetration-testing systems~\cite{zhai_pentestmcp_2025,gan_sharkapt_2026}.
+A further objective is to investigate how \gls{llm}-based agents can be combined with established penetration-testing tools through \gls{mcp}. This includes examining whether structured tool access and stateful orchestration can improve the flexibility of automated testing compared with fixed testing workflows. 
 
 The thesis also aims to assess the reliability and efficiency of the proposed approach. The evaluation will therefore consider the extent to which the framework can discover and test relevant parts of a web application, avoid redundant actions, handle tool failures, and produce findings that are supported by the observed results.
 
@@ -75,18 +77,17 @@ The known vulnerabilities of the evaluation target will provide the reference fo
     
 The remainder of this thesis is structured as follows.
 
-\autoref{chap:background} introduces the technical foundations of the thesis. It covers web application penetration testing, \gls{llm}-based agents, stateful orchestration, browser-based discovery, and \gls{mcp}-based tool integration.
+\autoref{chap:background} introduces the technical foundations of the thesis. It covers web application penetration testing, attack-surface discovery in modern web applications, \gls{llm}-based agents and stateful orchestration, and \gls{mcp}-based tool integration.
 
-\autoref{chap:related-work} derives the system requirements and reviews existing academic, open-source, and commercial approaches. It concludes by identifying the main limitations of existing approaches.
+\autoref{chap:related-work} reviews and compares existing approaches to automated and \gls{llm}-based penetration testing and positions the proposed framework in relation to previous work.
 
-\autoref{chap:methodology-and-system-design} presents the research methodology and the conceptual design of the proposed framework. It defines the overall architecture, multi-agent workflow, and shared assessment state.
+\autoref{chap:methodology-and-system-design} presents the research methodology and the conceptual design of the proposed framework. It defines the system requirements, overall architecture, agentic workflow and shared assessment state, as well as the execution and scope policies.
 
-\autoref{chap:implementation-and-tool-integration} describes the implementation of the framework and the integration of external security tools. It explains the \gls{mcp}-based tool interfaces and the technical realization of the main system components.
+\autoref{chap:implementation-and-tool-integration} describes the implementation of the framework. It covers the containerized system environment, browser-based discovery and \gls{http} traffic collection, attack-surface representation and persistence, \gls{mcp}-based security tool integration, the agent workflow implementation, and the frontend.
 
-\autoref{chap:evaluation} explains the experimental setup, comparison configurations, and evaluation metrics. It presents the results and discusses the limitations and threats to validity.
+\autoref{chap:evaluation} describes the experimental setup and evaluation metrics, presents the results, discusses the findings, and addresses threats to validity.
 
-Finally, 
-\autoref{chap:conclusion-and-outlook} summarises the findings, answers the research questions, and outlines directions for future work.
+Finally, \autoref{chap:conclusion-and-outlook} summarises the main findings of the thesis and outlines directions for future work.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
