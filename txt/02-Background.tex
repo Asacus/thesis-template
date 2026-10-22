@@ -181,6 +181,74 @@ for subsequent vulnerability testing.
     % Do not explain your concrete graph implementation here.
 
 
+\gls{llm}-based agents extend conventional language model interactions
+by enabling multi-step execution and interaction with external environments
+\cite{wang_survey_2024}. Rather than being limited to generating
+a single response, an agent can execute actions, observe their results,
+and use the collected information to determine subsequent steps
+\cite{yao_react_2023}. Wang et al. \cite{wang_survey_2024}
+identify four common components in the architecture of \gls{llm}-based
+autonomous agents: profiling, memory, planning, and action. Profiling
+defines the role and characteristics of an agent, while memory allows
+information from previous interactions to be retained. Planning concerns
+the decomposition of objectives into individual tasks and the selection
+of subsequent steps, whereas the action component enables the agent to
+interact with its environment. Together, these components support
+the execution of tasks that require multiple decisions and interactions.
+
+A central concept in agent-based systems is the combination of reasoning
+and action. Yao et al. \cite{yao_react_2023} introduce ReAct, an approach
+in which language models generate reasoning steps and actions in an
+interleaved manner. Reasoning is used to formulate and update plans,
+while actions allow the model to obtain additional information from
+external environments. The resulting observations are incorporated
+into subsequent reasoning steps, allowing the agent to adjust its
+behaviour based on the information collected during execution.
+This creates an iterative process in which reasoning, action, and
+observation are repeated rather than following a fixed sequence
+of predetermined steps.
+
+Maintaining information across these interactions is another important
+aspect of agent-based systems. Wang et al. \cite{wang_survey_2024}
+distinguish between short-term memory, which maintains recent observations
+and interaction context, and long-term memory, which preserves information
+for later retrieval. Memory mechanisms allow information collected during
+earlier steps to remain available for subsequent decisions, rather than
+relying exclusively on the most recent interaction. Previous observations
+can also provide feedback for improving an agent's behaviour. Shinn et al.
+\cite{shinn_reflexion_2023} introduce Reflexion, an approach in which
+language agents generate textual reflections from task feedback and store
+them in an episodic memory. These reflections inform subsequent attempts
+without requiring changes to the underlying model parameters.
+
+For more complex tasks, agent-based systems can distribute responsibilities
+across multiple agents. Wu et al. \cite{wu_autogen_2023} present AutoGen,
+a framework in which agents collaborate through message exchanges and
+configurable interaction patterns. Individual agents can be assigned
+different roles and participate in a coordinated workflow, allowing
+larger tasks to be divided into smaller activities. Such collaboration
+requires coordinating which agent should act next and how information
+from previous steps is made available. Together with memory mechanisms,
+this relates to stateful orchestration, in which the execution flow
+depends on the current task state and previously collected observations
+\cite{wang_survey_2024,wu_autogen_2023}.
+
+One approach to implementing stateful orchestration is to represent
+the workflow as a graph. LangGraph\footnote{\url{https://docs.langchain.com/oss/python/langgraph/overview}} follows this approach by organising
+execution into nodes connected through edges and maintaining a shared
+state across execution steps. Nodes represent operations such as
+language model invocations or tool execution, while edges determine
+the possible transitions between them. Conditional transitions allow
+the execution flow to depend on information contained in the current
+state. Abou Ali et al. \cite{ali_agentic_2025} describe LangGraph
+as a state-machine-based approach to coordinating \gls{llm} agents,
+in which workflows can combine predefined execution structures with
+decisions made during execution. By maintaining and updating the shared
+state, information produced in earlier steps can be used by subsequent
+operations.
+
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{MCP and Tool-Integrated Agent Systems}
