@@ -79,14 +79,14 @@ The remainder of this thesis is structured as follows.
 
 \autoref{chap:related-work} derives the system requirements and reviews existing academic, open-source, and commercial approaches. It concludes by identifying the main limitations of existing approaches.
 
-\autoref{chap:methodology} presents the research methodology and the conceptual design of the proposed framework. It defines the overall architecture, multi-agent workflow, and shared assessment state.
+\autoref{chap:methodology-and-system-design} presents the research methodology and the conceptual design of the proposed framework. It defines the overall architecture, multi-agent workflow, and shared assessment state.
 
-\autoref{chap:tool-integration} describes the implementation of the framework and the integration of external security tools. It explains the \gls{mcp}-based tool interfaces and the technical realization of the main system components.
+\autoref{chap:implementation-and-tool-integration} describes the implementation of the framework and the integration of external security tools. It explains the \gls{mcp}-based tool interfaces and the technical realization of the main system components.
 
 \autoref{chap:evaluation} explains the experimental setup, comparison configurations, and evaluation metrics. It presents the results and discusses the limitations and threats to validity.
 
 Finally, 
-\autoref{chap:conclusion} summarises the findings, answers the research questions, and outlines directions for future work.
+\autoref{chap:conclusion-and-outlook} summarises the findings, answers the research questions, and outlines directions for future work.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -252,7 +252,7 @@ security tools, agent responsibilities, \gls{mcp} transport, and execution polic
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Project Plan and Milestones}
+\section{Preliminary Project Plan and Milestones}
 \label{sec:project-plan}
 
 The work is divided into five main phases. The first phase focuses on the
@@ -339,7 +339,7 @@ implemented.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Uncertainties and Risks}
+\section{Preliminary Uncertainties and Risks}
 \label{sec:uncertainties-and-risks}
 
 Several uncertainties may affect the implementation and evaluation of the proposed framework. One concern is the use of \gls{owasp} Juice Shop as the main evaluation target. Juice Shop has already been used as an evaluation environment for \gls{llm}-based penetration-testing research~\cite{gan_sharkapt_2026}. Since the application and its vulnerabilities are publicly available, there is a risk that evaluated models may have prior knowledge of parts of the target. To reduce the influence of such knowledge, the model will not be provided with challenge names or solution information.

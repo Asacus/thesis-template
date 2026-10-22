@@ -3,9 +3,70 @@
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Tool Integration}
-\label{chap:tool-integration}
+\chapter{Implementation and Tool Integration}
+\label{chap:implementation-and-tool-integration}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Containerized System Environment}
+\label{sec:containerized-system-environment}
+    % Describe the Docker Compose implementation.
+    % Explain the concrete containers, networking, dependencies, and communication interfaces.
+    % Mention the technologies used inside each container.
+    % Explain how containerization supports isolation and reproducibility.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Browser-Based Discovery and HTTP Traffic Collection}
+\label{sec:browser-based-discovery-and-http-traffic-collection}
+    % Describe the concrete browser-discovery implementation.
+    % Explain the use of Playwright and Chromium.
+    % Cover navigation, forms, buttons, interactive elements, SPA behaviour, modal handling, authentication or session handling, and other relevant browser interactions.
+    % Explain how HTTP requests and responses are captured.
+    % Explain how browser interaction expands the discovered attack surface.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Attack-Surface Representation and Persistence}
+\label{sec:attack-surface-representation-and-persistence}
+    % Explain how raw browser and HTTP observations are transformed into structured assessment information.
+    % Describe the implemented representations for pages or routes, endpoints, HTTP methods, parameters, sessions, actions, and findings.
+    % Explain normalization and deduplication.
+    % Explain how requests to the same endpoint with different parameter values are prevented from creating duplicate endpoint records.
+    % Explain how data is persisted between assessment steps, for example through SQLite or another storage mechanism if implemented.    
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{MCP-Based Security Tool Integration}
+\label{sec:mcp-based-security-tool-integration}
+    % Explain the concrete MCP setup.
+    % Cover the MCP client or host in the agent container, the MCP server in the Kali container, the selected transport mechanism, exposed tools, and structured tool arguments and results.
+    % Explain which penetration-testing tools are integrated and why.
+    % Explain how tool results are returned and stored in the assessment state.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Agent Workflow Implementation}
+\label{sec:agent-workflow-implementation}
+    % Describe the concrete LangGraph workflow implementation.
+    % Explain graph nodes, routing, state transitions, and stopping conditions.
+    % Describe LLM integration, planning, tool selection, execution, validation, retry logic, and failure handling.
+    % Explain how previous state influences later decisions.
+    % If implemented, explain mechanisms for reducing redundant tool execution.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Frontend and Assessment Interface}
+\label{sec:frontend-and-assessment-interface}
+    % Describe the implemented frontend.
+    % Explain how the user can configure the target, credentials, scope, model, and assessment settings.
+    % Explain how the interface displays assessment progress, tool actions, findings, and optional approval requests.
+    % Keep this section relatively short because the frontend is not the main research contribution.
 
 
 \end{document}

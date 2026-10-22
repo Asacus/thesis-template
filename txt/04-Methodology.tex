@@ -3,14 +3,60 @@
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Methodology}
-\label{chap:methodology}
+\chapter{Methodology and System Design}
+\label{chap:methodology-and-system-design}
+    % Explain how the research problem is approached and how the system is conceptually designed.
+    % This chapter should describe what the framework should do and why.
+    % Concrete implementation technologies and source-code-level details belong to the following chapter.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{requirements}
-\label{sec:requirements}
+\section{Research Methodology}
+\label{sec:research-methodology}
+    % Describe the overall research process.
+    % Explain the sequence from literature review to requirements, system design, implementation, and experimental evaluation.
+    % Explain how the research questions influence the system design and evaluation methodology.
+    % Explain why the selected evaluation approach is suitable.
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{System Requirements}
+\label{sec:system-requirements}
+    % Define the functional and non-functional requirements of the framework.
+    % Possible requirements include automated web attack-surface discovery, browser-based interaction, HTTP traffic collection, structured endpoint and parameter representation, persistent assessment state, LLM-based planning and tool selection, external tool integration, scope enforcement, evidence-supported findings, and reproducible deployment.
+    % Where possible, derive requirements from problems identified in the Background and Related Work chapters.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{System Architecture}
+\label{sec:system-architecture}
+    % Present the high-level architecture of the framework.
+    % Explain the responsibilities of the frontend container, agent or orchestrator container, Kali tool container, and evaluation target container.
+    % Explain how these components communicate through HTTP or WebSocket, MCP, and the isolated Docker network.
+    % Include and explain the architecture diagram.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Agentic Workflow and Shared Assessment State}
+\label{sec:agentic-workflow-and-shared-assessment-state}
+    % Explain the conceptual agent workflow such as discovery, analysis, planning, execution, and validation.
+    % Explain what the shared assessment state is and why it is required.
+    % Describe the types of information stored in the state such as discovered pages and endpoints, parameters, sessions and identities, previous actions, open tasks, tool results, and findings.
+    % Explain how new observations update the state and how later agent decisions use information collected in previous steps.
+    % Keep concrete classes and data models for the Implementation chapter.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Execution and Scope Policies}
+\label{sec:execution-and-scope-policies}
+    % Explain how autonomous tool execution is controlled.
+    % Cover allowed targets and scope, restrictions on tools and actions, execution limits, handling of state-changing or sensitive actions, and optional approval mechanisms if implemented.
+    % Explain why these controls are necessary for an autonomous penetration-testing framework.
 
 
 \end{document}

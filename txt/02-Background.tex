@@ -19,6 +19,63 @@
     % Explain important concepts such as HTTP requests and responses, endpoints, parameters, authentication, sessions, roles, and common web vulnerability classes.
     % Refer to relevant methodologies or standards such as OWASP where appropriate.
 
+Web application penetration testing is an authorised security assessment in which testers simulate attacks against a web application to identify and
+validate security vulnerabilities. Unlike vulnerability scanning, which primarily
+aims to detect potential weaknesses, penetration testing also seeks to establish
+whether identified vulnerabilities can be exploited and to provide evidence of
+their security implications \cite{auricchio_automated_2022}.
+
+Web applications expose functionality through interfaces that process requests
+and return responses to clients. These interactions involve elements such as
+\gls{http} methods, \glspl{url}, parameters, headers, and cookies, which may influence the
+application's behaviour and internal state \cite{doupe_enemy_2012}.
+Security vulnerabilities can arise when applications handle these interactions
+incorrectly or fail to enforce intended security restrictions. Common examples
+include \gls{xss}, \gls{sql} injection, insufficient authentication
+mechanisms, and broken access control \cite{doupe_why_2010}.
+
+Web application penetration testing generally follows a structured process.
+Auricchio et al. \cite{auricchio_automated_2022} describe four main phases:
+information gathering, enumeration, exploitation, and reporting. Information
+gathering focuses on understanding the target application, its functionality,
+and the technologies involved. During enumeration, the collected information
+is examined to identify potential security weaknesses. The exploitation phase
+attempts to verify these weaknesses through targeted attacks, while reporting
+documents the confirmed vulnerabilities and their potential impact.
+The individual phases are not necessarily independent, as observations made
+during testing can influence subsequent actions.
+
+Different testing approaches can be distinguished by the information available
+to the tester. Black-box testing examines an application without requiring
+knowledge of its internal implementation, whereas white-box testing can make
+use of source code and other implementation details. Gray-box testing combines
+elements of both approaches by providing the tester with partial knowledge of
+the target \cite{altulaihan_survey_2023}. Black-box techniques are particularly
+relevant to externally accessible web applications because they evaluate the
+application through its observable behaviour rather than its internal
+implementation \cite{bau_state_2010}.
+
+Penetration testing can involve both manual analysis and automated tools.
+Automated web vulnerability scanners typically discover accessible application
+functionality, identify input points, submit specially crafted requests, and
+analyse the corresponding responses for indications of vulnerabilities
+\cite{doupe_why_2010}. While these tools can automate repetitive
+testing activities, their effectiveness depends on the vulnerabilities being
+tested and the application functionality they can access. Bau et al.
+\cite{bau_state_2010} evaluated eight black-box web vulnerability scanners
+and found substantial differences in their ability to detect particular
+vulnerability types, especially stored vulnerabilities.
+
+The ability to reach relevant application functionality is therefore an
+important prerequisite for effective security testing. Doupé et al.
+\cite{doupe_why_2010} demonstrated that limitations in application
+discovery can prevent automated scanners from identifying existing
+vulnerabilities. Subsequent work by Doupé et al. \cite{doupe_enemy_2012}
+further showed that considering changes in application state can improve
+both coverage and vulnerability detection. These findings highlight the
+connection between attack-surface discovery and subsequent security testing,
+which is examined in the following section.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -31,16 +88,108 @@
     % Introduce browser automation and HTTP traffic observation conceptually.
     % Do not explain your concrete Playwright implementation yet.
 
+Before individual components of a web application can be tested for vulnerabilities,
+they first need to be discovered. In black-box web security testing, this involves
+identifying application functionality and server endpoints that can be reached
+through interactions with the web application. Eriksson et al.
+\cite{eriksson_black_2021} describe web crawling as a central component of
+black-box vulnerability scanning, as it enables scanners to discover pages, input
+fields, and other potential entry points. Functionality that remains undiscovered
+cannot be directly examined by subsequent vulnerability tests.
+
+Traditional web crawlers primarily navigate applications by following hyperlinks
+and processing forms. However, modern web applications make extensive use of
+client-side JavaScript to generate content and control interactions. Aktas and
+Can \cite{aktas_making_2024} explain that JavaScript can dynamically modify
+the \gls{dom}, changing the content and structure of a page after it has been
+loaded. Drakonakis et al. \cite{drakonakis_rescan_2023} further show that scanners
+relying on direct \gls{http} requests may miss dynamically generated elements
+and asynchronous requests. Consequently, collecting \glspl{url} from static
+page content alone does not necessarily reveal all accessible application
+functionality.
+
+To discover functionality that depends on JavaScript execution, a crawler needs
+to interact with the application in a browser environment. This involves
+identifying interactive elements, triggering events such as mouse clicks, and
+observing changes to the page and the resulting network requests.
+Drakonakis et al. \cite{drakonakis_rescan_2023} demonstrate this approach with
+ReScan, which uses a modern browser to enhance the interaction capabilities of
+existing vulnerability scanners. Their evaluation shows that the browser-based
+approach improves application code coverage and vulnerability detection,
+although executing a full browser introduces additional processing overhead.
+
+Browser interaction also requires a suitable representation of the application's
+navigation structure. Eriksson et al. \cite{eriksson_black_2021} propose
+a navigation model that incorporates links, form submissions, and JavaScript
+events. Rather than representing navigation solely through \glspl{url}, their
+approach models application states and the actions that connect them. The
+model also records the sequence of interactions required to reach a particular
+state, allowing the crawler to reproduce navigation paths during subsequent
+security testing.
+
+A related challenge is distinguishing previously explored application states
+from new ones. Modern web applications can expose different functionality
+through pages with similar structures, while repeated interactions may lead
+back to already visited states. Chen et al. \cite{chen_apiminer_2024} address
+this problem by representing page states through links, forms, and JavaScript
+events and comparing their similarity during exploration. Their APIMiner
+approach uses this information to guide navigation and identify additional
+web application interfaces. The authors demonstrate that distinguishing
+application states more effectively can improve the discovery of server-side
+interfaces while reducing unnecessary exploration of similar pages.
+
+Discovering application functionality also depends on the order in which
+interactions are performed. Some features become accessible only after
+specific actions have changed the application's state. Guo et al.
+\cite{guo_evocrawl_2025} show that reaching particular server-side states
+may require specific sequences of interactions with web elements.
+Forms can impose ordering and input-format constraints, such as selecting
+particular options before submission or providing correctly formatted
+values. Exploring possible interaction sequences becomes increasingly
+expensive as the number of interactive elements and events grows.
+Their evaluation demonstrates that improved exploration of these sequences
+can increase code coverage and expose vulnerabilities in functionality
+that conventional crawling approaches fail to reach.
+
+Despite these techniques, browser-based interaction does not necessarily
+reveal every server endpoint referenced by an application. Sigalov and
+Gamayunov \cite{sigalov_dead_2024} show that client-side JavaScript may
+contain requests that are difficult or impossible to trigger through normal
+user-interface interaction. Their research demonstrates that static
+analysis of client-side JavaScript can complement dynamic crawling by
+identifying additional server endpoints that would otherwise remain
+undiscovered.
+
+Attack-surface discovery in modern web applications therefore involves more
+than collecting pages and \glspl{url}. It requires exploring interactive
+functionality, accounting for application state, and identifying the
+\gls{http} requests and parameters exposed through different interactions.
+The information collected during this process provides the foundation
+for subsequent vulnerability testing.
+
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{LLLM-Based Agents and Stateful Orchestration}
+\section{LLM-Based Agents and Stateful Orchestration}
 \label{sec:llm-based-agents-and-stateful-orchestration}
     % Explain what an LLM-based agent is.
     % Cover planning, reasoning/action loops, tool use, and multi-agent systems.
     % Explain why state must be maintained across several testing steps.
     % Introduce the concept of stateful orchestration and LangGraph at a conceptual level.
     % Do not explain your concrete graph implementation here.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{MCP and Tool-Integrated Agent Systems}
+\label{sec:mcp-and-tool-integrated-agent-systems}
+    % Explain the Model Context Protocol and its purpose.
+    % Describe the general roles of MCP hosts or clients, servers, tools, and transport mechanisms.
+    % Explain how agents can access external tools through structured interfaces.
+    % Relate this concept to security tools and penetration-testing workflows.
+    % Do not describe your own Kali or MCP setup yet.
 
 
 \end{document}
